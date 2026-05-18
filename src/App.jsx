@@ -19,8 +19,8 @@ from "./pages/Analytics/AnalyticsPage";
 import FaultDetectionPage
 from "./pages/FaultDetection/FaultDetectionPage";
 
-import DeviceStatusPage
-from "./pages/DeviceStatus/DeviceStatusPage";
+import DeviceControlPage
+from "./pages/Devices/DeviceControlPage";
 
 import SettingsPage
 from "./pages/Settings/SettingsPage";
@@ -39,17 +39,19 @@ function App() {
 
       <Routes>
 
+       
+
         {/* LOGIN */}
         <Route
           path="/login"
           element={<LoginPage />}
         />
-
+        
         {/* PROTECTED DASHBOARD */}
         <Route
           path="/*"
           element={
-
+          
             <ProtectedRoute>
 
               <AlertProvider>
@@ -60,6 +62,7 @@ function App() {
 
             </ProtectedRoute>
 
+          
           }
         >
 
@@ -78,14 +81,15 @@ function App() {
             element={<FaultDetectionPage />}
           />
 
-          <Route
-            path="devices"
-            element={<DeviceStatusPage />}
-          />
-
+          
           <Route
             path="settings"
             element={<SettingsPage />}
+          />
+
+          <Route
+           path="devices"
+           element={<DeviceControlPage />}
           />
 
         </Route>
